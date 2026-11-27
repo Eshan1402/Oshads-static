@@ -52,4 +52,5 @@ const dist = path.join(dir, '..', 'client', 'dist');
 app.use(express.static(dist));
 app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
 
-app.listen(PORT, () => console.log(`OSHADS server on http://localhost:${PORT}`));
+// HOST=127.0.0.1 in production keeps the API private behind nginx.
+app.listen(PORT, process.env.HOST, () => console.log(`OSHADS server on ${process.env.HOST || 'localhost'}:${PORT}`));

@@ -1,0 +1,18 @@
+[Unit]
+Description=OSHADS website API
+After=network.target
+
+[Service]
+User=oshads
+WorkingDirectory=/opt/oshads/server
+Environment=NODE_ENV=production PORT=5050 HOST=127.0.0.1
+# Put MONGODB_URI=... here to store leads in MongoDB instead of server/data/leads.jsonl
+EnvironmentFile=-/etc/oshads.env
+ExecStart=/usr/bin/node index.js
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
