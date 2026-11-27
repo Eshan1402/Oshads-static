@@ -14,7 +14,7 @@ echo "==> Prepare server"
 echo "==> Pull, build and restart"
 "${SSH[@]}" 'bash -s' < remote-deploy.sh
 
-HOST="${TARGET#*@}"
+HOST="${TARGET#*@}:8080"
 echo "==> Checking http://$HOST"
 curl -fsS -o /dev/null -w "site: HTTP %{http_code}\n" "http://$HOST/"
 curl -sS -o /dev/null -w "api:  HTTP %{http_code} (422 = API up, rejected empty form)\n" -X POST -H 'Content-Type: application/json' -d '{}' "http://$HOST/api/leads"

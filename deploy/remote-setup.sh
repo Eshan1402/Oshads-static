@@ -33,7 +33,19 @@ if [ "${node_major:-0}" -lt 18 ]; then
   $SUDO apt-get update -y
   $SUDO apt-get install -y nodejs
 fi
-command -v nginx >/dev/null || { $SUDO apt-get update -y; $SUDO apt-get install -y nginx; }
+if ! command -v nginx >/dev/null; then
+  # Don't let apt start nginx on its stock port-80 site: Caddy already owns 80/443 here.
+  added_policy=""
+  if [ ! -e /usr/sbin/policy-rc.d ]; then
+    printf '#!/bin/sh\nexit 101\n' | $SUDO tee /usr/sbin/policy-rc.d >/dev/null
+    $SUDO chmod +x /usr/sbin/policy-rc.d; added_policy=1
+    trap '$SUDO rm -f /usr/sbin/policy-rc.d' EXIT  # always removed, even if apt fails
+  fi
+  $SUDO apt-get update -y
+  $SUDO apt-get install -y nginx
+  if [ -n "$added_policy" ]; then $SUDO rm -f /usr/sbin/policy-rc.d; trap - EXIT; fi
+  $SUDO rm -f /etc/nginx/sites-enabled/default
+fi
 command -v git >/dev/null || $SUDO apt-get install -y git
 
 id oshads >/dev/null 2>&1 || $SUDO useradd --system --no-create-home --shell /usr/sbin/nologin oshads

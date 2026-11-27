@@ -30,6 +30,7 @@ $SUDO nginx -t
 $SUDO systemctl daemon-reload
 $SUDO systemctl enable oshads >/dev/null
 $SUDO systemctl restart oshads
-$SUDO systemctl reload nginx
+$SUDO systemctl enable nginx >/dev/null
+$SUDO systemctl reload-or-restart nginx
 sleep 1
 systemctl is-active oshads
