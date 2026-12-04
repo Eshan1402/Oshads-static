@@ -8,7 +8,7 @@ const PILLARS = [
   [Handshake, 'Committed to your growth.'],
 ];
 
-const COPY = 'We are a full-service advertising and digital growth partner that blends <span class="lock" data-tag="Creative">creativity</span> with <span class="lock" data-tag="Performance">performance</span>. Designers, copywriters, SEO specialists, media planners and analysts, turning ideas into campaigns that deliver <span class="lock" data-tag="Outcome">real results</span>, not just likes or clicks.';
+const COPY = 'A full-service ad and growth partner blending <span class="lock" data-tag="Creative">creativity</span> with <span class="lock" data-tag="Performance">performance</span> to turn ideas into campaigns with <span class="lock" data-tag="Outcome">real results</span>.';
 
 // "Scan and lock": each line prints in behind a scanner beam, and the key words get acquired by a targeting reticle.
 export default function Manifesto() {
