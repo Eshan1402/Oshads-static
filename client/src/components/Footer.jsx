@@ -31,8 +31,6 @@ export default function Footer() {
           <h3>Policies</h3>
           <ul>
             <li><a href="/privacy-policy/">Privacy Policy</a></li>
-            <li><a href="/terms-conditions/">Terms & Conditions</a></li>
-            <li><a href="/refund-policy/">Refund Policy</a></li>
           </ul>
         </div>
         <div>

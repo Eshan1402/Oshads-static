@@ -9,7 +9,7 @@ export const LINKS = [
 ];
 
 // Official OshAds logo, served from the current site. Copy it into client/public before the old site goes offline.
-export const LOGO_SRC = 'https://oshads.com/wp-content/uploads/2021/07/Oshads-Logo_20250722_190439_0000-e1753961820756.png';
+export const LOGO_SRC = '/oshads-logo.png';
 
 // The logo has black ink, which vanishes on the dark site. A second copy, filtered to keep only the
 // non-blue (black) pixels and paint them white, sits on top; the brand blue shows through untouched.
