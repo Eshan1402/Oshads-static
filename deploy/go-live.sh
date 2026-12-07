@@ -18,6 +18,7 @@ for h in oshads.com www.oshads.com; do
 done
 echo "DNS ok: both names point only at $IP"
 
+# docker exec reads stdin, so each one gets </dev/null or it swallows the rest of this piped script
 ssh -i "$KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new "$TARGET" 'bash -s' <<'REMOTE'
 set -euo pipefail
 cd /root/OshAds-Client
@@ -39,13 +40,13 @@ oshads.com {
 	redir https://www.oshads.com{uri} permanent
 }
 CADDY
-  if ! docker compose exec -T caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile; then
+  if ! docker compose exec -T caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile </dev/null; then
     cat Caddyfile.bak > Caddyfile
     echo "Caddyfile invalid, restored the original." >&2; exit 1
   fi
 fi
 # graceful: click.oshads.com keeps serving during the reload
-docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile </dev/null
 REMOTE
 
 echo "Waiting for the HTTPS certificate..."
