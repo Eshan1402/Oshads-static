@@ -15,6 +15,7 @@
 
 - [Home](https://www.oshads.com/): services, process, results and the contact form.
 - [Privacy Policy](https://www.oshads.com/privacy-policy/): what the site collects and how it is used.
+- [click.oshads.com](https://click.oshads.com/): our app discovery platform. Apps checked by our team with official store links, free browser games and Osh coin rewards on selected installs.
 
 ## Contact
 

@@ -8,6 +8,7 @@ import Signal from './components/Signal.jsx';
 import Services from './components/Services.jsx';
 import Achievements from './components/Achievements.jsx';
 import Work from './components/Work.jsx';
+import ClickPlatform from './components/ClickPlatform.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -31,6 +32,7 @@ export default function App() {
         <Services />
         <Achievements />
         <Work />
+        <ClickPlatform />
         <Contact />
       </main>
       <Footer />
